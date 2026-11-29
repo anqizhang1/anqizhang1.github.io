@@ -311,7 +311,11 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
 .navlinks a .zh{font-family:var(--zh); font-size:13px; letter-spacing:.04em; color:var(--hi); margin-right:6px; text-transform:none; opacity:.9}
 
 /* seal (印章) on the portrait */
-.photo-wrap{position:relative; width:var(--photo)}
+.edu{margin-top:26px; padding-top:20px; border-top:1px solid var(--line); max-width:68ch}
+.edu .list li > *{padding:8px 0; font-size:15px}
+.edu .list li:first-child > *{padding-top:2px}
+.edu .list .yr{padding-top:10px}
+.edu .list li:first-child .yr{padding-top:4px}
 .seal{
   position:absolute; right:-4px; bottom:4px; width:58px; height:58px;
   background:var(--hi); color:var(--seal-fg); border-radius:5px; transform:rotate(-4deg);
@@ -364,10 +368,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
   <!-- ============ HERO ============ -->
   <header class="hero">
     <div class="hero-me">
-      <div class="photo-wrap">
-        <img class="hero-photo" src="images/close up grey.jpg" alt="Anqi Zhang" fetchpriority="high" />
-        <span class="seal" lang="zh-Hant" aria-label="張安旗之印"><span>張</span><span>安</span><span>旗</span><span>印</span></span>
-      </div>
+      <img class="hero-photo" src="images/close up grey.jpg" alt="Anqi Zhang" fetchpriority="high" />
       <ul class="hero-links">
         <li><a href="mailto:azhang13@gsu.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4 7.3V17h16V7.3l-8 4.9ZM5.2 7 12 11.1 18.8 7H5.2Z"/></svg>azhang13@gsu.edu</a></li>
         <li><a href="Anqi_Zhang_CV_26_9_17.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm7 1.5V9h5.5L13 3.5ZM8 13h8v1.6H8V13Zm0 3.5h8v1.6H8v-1.6Z"/></svg>Curriculum Vitae</a></li>
@@ -384,7 +385,16 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
       <p class="role"><b>PhD Candidate, Computer Information Systems</b> &middot; J. Mack Robinson College of Business, Georgia State University</p>
       <div class="intro prose">
         <p>I am a PhD candidate in Information Systems at the J. Mack Robinson College of Business, Georgia State University. My current work investigates how the deployment of service robots alters customers' psychological state and behavior, with particular attention to spatial privacy, data privacy, and the boundaries that govern professional intimacy.</p>
-        <p>My dissertation, <em>Beyond Efficiency: Customers&rsquo; Psychological Responses to Service Robots in Hospitality Encounters</em>, is co-chaired by Dr. Likoebe M. Maruping and <a href="https://xinyufu.org/">Dr. Xinyu Fu</a>. Methodologically, I am drawn to mixed designs of behavioral experiments, applied microeconometrics, and computational methods.</p>
+        <p>My dissertation, <em>Beyond Efficiency: Customers&rsquo; Psychological Responses to Service Robots in Hospitality Encounters</em>, is co-chaired by <a href="https://lmaruping.com/">Dr. Likoebe M. Maruping</a> and <a href="https://xinyufu.org/">Dr. Xinyu Fu</a>. Methodologically, I am drawn to mixed designs of behavioral experiments, applied microeconometrics, and computational methods.</p>
+      </div>
+      <div class="edu">
+        <p class="eyebrow">Education<span class="zh" lang="zh-Hant">教育背景</span></p>
+        <ul class="list" role="list">
+          <li><span class="yr">2027</span><span><b>Ph.D., Business Administration</b><span class="note">J. Mack Robinson College of Business, Georgia State University</span></span></li>
+          <li><span class="yr">2020</span><span><b>M.Sc., Business Analytics</b><span class="note">University of Michigan-Dearborn, MI, US</span></span></li>
+          <li><span class="yr">2015</span><span><b>M.B.A.</b><span class="note">University of Saint Joseph, Macao, China</span></span></li>
+          <li><span class="yr">2010</span><span><b>B.I.T.M., International Tourism Management</b><span class="note">Macau University of Science and Technology, Macao, China</span></span></li>
+        </ul>
       </div>
       <div class="cta">
         <a class="btn btn--solid" href="#jmp">Job market paper &darr;</a>
@@ -442,7 +452,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
         <div>
           <p class="p-title">When Robots Serve, Customers Divulge: Service Robot and Information Disclosure in Online Reviews</p>
           <p class="p-authors"><span class="me">Anqi Zhang</span>, Xinyu Fu, Likoebe M. Maruping</p>
-          <p class="p-status">Data collection complete, expected submission to <em>Journal of Management Information Systems</em>.</p>
+          <p class="p-status">Data collection complete.</p>
         </div>
       </li>
       <li class="paper">
@@ -450,7 +460,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
         <div>
           <p class="p-title">Working With AI or Working for AI? Quiet Quitting as Resource Conservation in AI-Enabled Workplaces</p>
           <p class="p-authors"><span class="me">Anqi Zhang</span></p>
-          <p class="p-status">Research design stage, expected submission to <em>Journal of Management</em>.</p>
+          <p class="p-status">Research design stage.</p>
         </div>
       </li>
       <li class="paper">
@@ -458,7 +468,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
         <div>
           <p class="p-title">Socio-Technical Fairness: Disentangling Demographic Bias in High-Stakes Healthcare Analytics</p>
           <p class="p-authors"><span class="me">Anqi Zhang</span></p>
-          <p class="p-status">Research design stage, expected submission to <em>Production and Operations Management</em>.</p>
+          <p class="p-status">Research design stage.</p>
         </div>
       </li>
       <li class="paper">
@@ -466,7 +476,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
         <div>
           <p class="p-title">A Causal Inference of Tele-Behavioral Health and Hospital Utilization</p>
           <p class="p-authors"><span class="me">Anqi Zhang</span></p>
-          <p class="p-status">Research design stage, expected submission to <em>Decision Support Systems</em>.</p>
+          <p class="p-status">Research design stage.</p>
         </div>
       </li>
     </ul>
@@ -575,19 +585,9 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
 
   <!-- ============ EXPERIENCE ============ -->
   <section id="experience" class="sec">
-    <div class="sec-head"><h2><span class="num" lang="zh-Hant">伍</span>Education &amp; Experience<span class="zh" lang="zh-Hant">學歷與經歷</span></h2></div>
-    <div class="cols">
+    <div class="sec-head"><h2><span class="num" lang="zh-Hant">伍</span>Industry Experience<span class="zh" lang="zh-Hant">業界經歷</span></h2></div>
+    <div>
       <div>
-        <p class="eyebrow">Education<span class="zh" lang="zh-Hant">教育背景</span></p>
-        <ul class="list" role="list">
-          <li><span class="yr">2027</span><span><b>Ph.D., Business Administration</b><span class="note">J. Mack Robinson College of Business, Georgia State University</span></span></li>
-          <li><span class="yr">2020</span><span><b>M.Sc., Business Analytics</b><span class="note">University of Michigan-Dearborn, MI, US</span></span></li>
-          <li><span class="yr">2015</span><span><b>M.B.A.</b><span class="note">University of Saint Joseph, Macao, China</span></span></li>
-          <li><span class="yr">2010</span><span><b>B.I.T.M., International Tourism Management</b><span class="note">Macau University of Science and Technology, Macao, China</span></span></li>
-        </ul>
-      </div>
-      <div>
-        <p class="eyebrow">Selected industry experience<span class="zh" lang="zh-Hant">業界經歷</span></p>
         <ul class="list" role="list">
           <li><span class="yr">2019</span><span><b>Extreme Vision Technology</b>, Shenzhen<span class="note">AI camera-as-a-service after-sales support</span></span></li>
           <li><span class="yr">2017&ndash;18</span><span><b>Rui Hua Certified Public Accountants</b>, Shenzhen<span class="note">Audit</span></span></li>
