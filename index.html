@@ -50,14 +50,14 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F6F2E9;          /* xuan paper */
   --surface:#FFFDF8;
   --ink:#15171C;
-  --ink-2:#3A3F48;
-  --muted:#626875;
+  --ink-2:var(--ink);       /* two text colors only: ink (primary) and muted (secondary) */
+  --muted:#525866;
   --line:#E0D9C9;
   --rule:#15171C;
   --accent:#116D63;          /* celadon, carried over from the old site */
@@ -65,14 +65,17 @@
   --accent-line:rgba(17,109,99,.30);
   --hi:#B3361F;              /* cinnabar, kept for the job market paper only */
   --hi-soft:rgba(179,54,31,.08);
-  --chip-bg:#15171C;
-  --chip-fg:#F6F2E9;
   --pad:clamp(20px,4.2vw,48px);
   --maxw:1120px;
   --photo:clamp(150px,18vw,230px);
   --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* type scale: five steps only */
+  --fs-sm:15px;             /* secondary: years, labels, authors, status, notes, nav, footer */
+  --fs-base:17px;           /* body text, list items, paper titles */
+  --fs-h3:20px;             /* card and course titles, sub-section heads */
+  --fs-h2:clamp(26px,2.6vw,30px);
+  --fs-display:clamp(38px,4.4vw,54px);
   --zh:"LXGW WenKai TC","Noto Serif TC","PMingLiU","Songti TC",serif;
   --zh-text:"Noto Serif TC","PMingLiU","Songti TC",serif;
   --seal-fg:#F6F1E7;
@@ -81,8 +84,8 @@
   --paper:#111316;
   --surface:#181B20;
   --ink:#ECEDEF;
-  --ink-2:#C9CDD3;
-  --muted:#9AA1AC;
+  --ink-2:var(--ink);
+  --muted:#A9B0BA;
   --line:#2A2E35;
   --rule:#3A3F48;
   --accent:#5FC2B5;
@@ -90,15 +93,13 @@
   --accent-line:rgba(95,194,181,.35);
   --hi:#F0806A;
   --hi-soft:rgba(240,128,106,.10);
-  --chip-bg:#ECEDEF;
-  --chip-fg:#111316;
 }
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth; scroll-padding-top:72px; -webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--paper); color:var(--ink);
-  font-family:var(--sans); font-size:16.5px; line-height:1.65;
+  font-family:var(--sans); font-size:var(--fs-base); line-height:1.65;
   -webkit-font-smoothing:antialiased;
   transition:background-color .25s ease, color .25s ease;
 }
@@ -115,7 +116,6 @@ a{color:inherit}
 .prose a:hover, .plist a:hover, .list a:hover, .foot a:hover, .cta a:hover, .p-links a:hover{border-bottom-color:var(--accent)}
 a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 
-.mono, .eyebrow, .yr, .chip, .navlinks a{font-family:var(--mono)}
 
 /* ---------- frame ---------- */
 .topbar{height:3px; background:var(--accent)}
@@ -134,14 +134,14 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
   max-width:var(--maxw); margin:0 auto; padding:12px var(--pad);
   display:flex; align-items:center; justify-content:space-between; gap:16px;
 }
-.brand{font-weight:700; font-size:16px; letter-spacing:-.01em; text-decoration:none; white-space:nowrap}
-.brand .zh{font-weight:400; color:var(--muted); margin-left:8px; font-size:14px}
+.brand{font-weight:700; font-size:var(--fs-base); letter-spacing:-.01em; text-decoration:none; white-space:nowrap}
+.brand .zh{font-weight:400; color:var(--muted); margin-left:8px; font-size:var(--fs-sm)}
 .nav-r{display:flex; align-items:center; gap:4px; min-width:0}
 .navlinks{display:flex; gap:2px; overflow-x:auto; scrollbar-width:none}
 .navlinks::-webkit-scrollbar{display:none}
 .navlinks a{
-  font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; text-decoration:none;
-  padding:7px 11px; color:var(--muted); border:1px solid transparent; border-radius:999px; white-space:nowrap;
+  font-size:var(--fs-sm); text-decoration:none;
+  padding:6px 11px; color:var(--muted); border:1px solid transparent; border-radius:999px; white-space:nowrap;
 }
 .navlinks a:hover{color:var(--ink); border-color:var(--line)}
 .navlinks a.is-on{color:var(--ink); background:var(--accent-soft)}
@@ -149,7 +149,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
 .navlinks a.is-cta:hover{background:var(--ink); color:var(--paper)}
 .theme-btn{
   flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line);
-  background:transparent; color:var(--ink); cursor:pointer; font-size:15px; line-height:1;
+  background:transparent; color:var(--ink); cursor:pointer; font-size:var(--fs-sm); line-height:1;
 }
 .theme-btn:hover{border-color:var(--ink)}
 
@@ -164,7 +164,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
 .hero-photo{width:var(--photo); aspect-ratio:1; height:auto; border-radius:50%; object-fit:cover; filter:saturate(.9)}
 .hero-links{
   list-style:none; margin:0; padding:0; display:flex; flex-direction:column; align-items:center; gap:6px;
-  font-family:var(--mono); font-size:12.5px; text-align:center;
+  font-size:var(--fs-sm); text-align:center;
 }
 .hero-links a{display:inline-flex; align-items:center; gap:7px; text-decoration:none; color:var(--ink-2); border-bottom:1px solid transparent}
 .hero-links a:hover{color:var(--accent); border-bottom-color:var(--accent)}
@@ -172,26 +172,22 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
 
 .jm{
   display:inline-flex; align-items:center; gap:9px; margin:0 0 18px;
-  font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase;
+  font-size:var(--fs-sm); font-weight:500;
   color:var(--hi); background:var(--hi-soft); border:1px solid color-mix(in srgb, var(--hi) 35%, transparent);
   padding:5px 11px; border-radius:999px;
 }
-.jm .dot{width:7px; height:7px; border-radius:50%; background:var(--hi); box-shadow:0 0 0 0 var(--hi); animation:ping 2.4s ease-out infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--hi) 55%, transparent)}70%,100%{box-shadow:0 0 0 8px transparent}}
-@media (prefers-reduced-motion: reduce){ .jm .dot{animation:none} }
+.jm .dot{width:7px; height:7px; border-radius:50%; background:var(--hi)}  /* static: no motion */
 
 .hello{
   font-family:var(--serif); font-style:italic; font-weight:400;
-  font-size:clamp(38px,4.6vw,60px); line-height:1.02; letter-spacing:-.015em; margin:0 0 6px;
+  font-size:var(--fs-display); line-height:1.05; letter-spacing:-.015em; margin:0 0 6px;
 }
-.role{font-size:15px; color:var(--muted); margin:0 0 22px}
-.role b{color:var(--ink); font-weight:600}
-.intro{font-size:clamp(16.5px,1.3vw,18.5px); line-height:1.72; color:var(--ink-2); max-width:68ch}
+.intro{font-size:var(--fs-base); line-height:1.7; color:var(--ink); max-width:68ch}
 
 .cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
 .btn{
   display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:8px;
-  font-size:14px; font-weight:600; text-decoration:none; border:1px solid var(--ink);
+  font-size:var(--fs-sm); font-weight:600; text-decoration:none; border:1px solid var(--ink);
 }
 .cta a.btn{border-bottom:1px solid var(--ink); padding-bottom:10px}
 .btn--solid{background:var(--ink); color:var(--paper) !important}
@@ -207,17 +203,17 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
 @media(min-width:820px){ .strip{grid-template-columns:repeat(3,1fr)} }
 .strip > div{padding:22px 0}
 @media(min-width:820px){ .strip > div{padding:24px 24px} .strip > div:first-child{padding-left:0} .strip > div + div{border-left:1px solid var(--line)} }
-.eyebrow{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin:0 0 10px; font-weight:500}
+.eyebrow{font-size:var(--fs-sm); color:var(--muted); margin:0 0 10px; font-weight:600}
 .tags{display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0; padding:0}
-.tags li{font-size:13.5px; padding:4px 10px; border-radius:999px; background:var(--surface); border:1px solid var(--line); color:var(--ink-2)}
+.tags li{font-size:var(--fs-sm); padding:4px 10px; border-radius:999px; background:var(--surface); border:1px solid var(--line); color:var(--ink-2)}
 
 /* ---------- sections ---------- */
 .sec{margin:0 var(--pad); padding:clamp(40px,4.6vw,68px) 0; border-bottom:1px solid var(--rule)}
 .sec:last-of-type{border-bottom:0}
 .sec-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 16px; margin-bottom:clamp(22px,2.4vw,32px)}
-.sec-head h2{font-size:clamp(24px,2.4vw,32px); font-weight:700; letter-spacing:-.02em; line-height:1.1; margin:0}
-.sec-head .aside{font-size:13px; color:var(--muted)}
-.sub{font-family:var(--mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); font-weight:500; margin:36px 0 6px}
+.sec-head h2{font-size:var(--fs-h2); font-weight:700; letter-spacing:-.02em; line-height:1.1; margin:0}
+.sec-head .aside{font-size:var(--fs-sm); color:var(--muted)}
+.sub{font-size:var(--fs-h3); letter-spacing:-.01em; color:var(--ink); font-weight:600; line-height:1.3; margin:44px 0 10px}
 .sub:first-of-type{margin-top:0}
 
 /* featured job market paper */
@@ -230,76 +226,80 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
 .feature-main{padding:clamp(22px,2.8vw,36px); border-left:4px solid var(--hi)}
 .feature-side{padding:clamp(22px,2.8vw,36px); background:var(--accent-soft); border-top:1px solid var(--line)}
 @media(min-width:900px){ .feature-side{border-top:0; border-left:1px solid var(--line)} }
-.chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px}
-.chip{font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; padding:4px 8px; border-radius:4px; background:var(--chip-bg); color:var(--chip-fg); white-space:nowrap}
-.chip--hi{background:var(--hi); color:#fff}
-.chip--line{background:transparent; color:var(--muted); border:1px solid var(--line)}
-.feature h3{font-size:clamp(20px,2vw,26px); font-weight:700; letter-spacing:-.018em; line-height:1.22; margin:0 0 10px; text-wrap:balance}
-.feature .q{font-family:var(--serif); font-style:italic; font-size:clamp(19px,1.6vw,22px); line-height:1.4; color:var(--ink-2); margin:14px 0 0}
+.feature h3{font-size:var(--fs-h3); font-weight:700; letter-spacing:-.018em; line-height:1.22; margin:0 0 10px; text-wrap:balance}
+.feature .q{font-size:var(--fs-base); line-height:1.6; color:var(--ink); margin:14px 0 0}
 .design{list-style:none; margin:0; padding:0; counter-reset:d}
-.design li{counter-increment:d; display:grid; grid-template-columns:30px 1fr; gap:10px; padding:11px 0; border-top:1px solid var(--line); font-size:15px; line-height:1.45}
+.design li{counter-increment:d; display:grid; grid-template-columns:30px 1fr; gap:10px; padding:11px 0; border-top:1px solid var(--line); font-size:var(--fs-base); line-height:1.5}
 .design li:first-child{border-top:0; padding-top:0}
-.design li::before{content:counter(d,decimal-leading-zero); font-family:var(--mono); font-size:11px; color:var(--accent); padding-top:3px}
+.design li::before{content:counter(d) "."; font-size:var(--fs-base); color:var(--muted)}
 
 /* paper list */
 .plist{list-style:none; margin:0; padding:0}
 .paper{display:grid; grid-template-columns:1fr; gap:4px 28px; padding:18px 0; border-top:1px solid var(--line)}
 .paper:first-child{border-top:0}
-@media(min-width:720px){ .paper{grid-template-columns:120px 1fr} }
+@media(min-width:720px){ .paper{grid-template-columns:64px 1fr} }
 .p-side{display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-top:3px}
 @media(min-width:720px){ .p-side{flex-direction:column; align-items:flex-start; gap:6px} }
-.yr{font-size:12px; color:var(--muted); letter-spacing:.06em}
-.p-title{font-size:16.5px; font-weight:600; line-height:1.4; margin:0 0 4px; letter-spacing:-.005em}
-.p-authors{font-size:15px; color:var(--ink-2); margin:0 0 3px}
+.yr{font-size:var(--fs-sm); color:var(--muted); font-variant-numeric:tabular-nums}
+.p-title{font-size:var(--fs-base); font-weight:600; line-height:1.4; margin:0 0 4px; letter-spacing:-.005em}
+.p-authors{font-size:var(--fs-sm); color:var(--muted); margin:0 0 3px}
 .me{font-weight:600; color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent-line); text-decoration-thickness:2px; text-underline-offset:3px}
-.p-status{font-size:14.5px; color:var(--muted); margin:0}
-.p-status em{color:var(--ink-2)}
-.p-links{margin-top:8px; font-family:var(--mono); font-size:12px; letter-spacing:.04em}
+.p-status{font-size:var(--fs-sm); color:var(--muted); margin:0}
+.p-status em{font-style:normal; font-weight:600; color:var(--ink)}
+.p-links{margin-top:8px; font-size:var(--fs-sm)}
 
 /* teaching */
 .teach{display:grid; grid-template-columns:1fr; gap:clamp(24px,3vw,44px)}
 @media(min-width:900px){ .teach{grid-template-columns:1fr 1.15fr; align-items:start} }
 .course{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:clamp(22px,2.6vw,32px)}
-.course-code{font-family:var(--mono); font-size:12px; letter-spacing:.12em; color:var(--accent); text-transform:uppercase; margin:0 0 6px}
-.course h3{font-size:22px; font-weight:700; letter-spacing:-.015em; margin:0 0 4px}
-.course .term{font-size:14px; color:var(--muted); margin:0 0 14px}
-.course p{font-size:15.5px; color:var(--ink-2)}
+.course-code{font-size:var(--fs-sm); font-weight:600; color:var(--muted); margin:0 0 6px}
+.course h3{font-size:var(--fs-h3); font-weight:700; letter-spacing:-.015em; margin:0 0 4px}
+.course .term{font-size:var(--fs-sm); color:var(--muted); margin:0 0 14px}
+.course p{font-size:var(--fs-base); color:var(--ink)}
 .metric{display:flex; align-items:baseline; gap:10px; margin-top:18px; padding-top:16px; border-top:1px solid var(--line)}
-.metric b{font-size:30px; font-weight:700; letter-spacing:-.02em; line-height:1}
-.metric span{font-size:13.5px; color:var(--muted)}
+.metric b{font-size:var(--fs-h2); font-weight:700; letter-spacing:-.02em; line-height:1}
+.metric span{font-size:var(--fs-sm); color:var(--muted)}
 .philo{border-left:3px solid var(--accent); padding:4px 0 4px clamp(18px,2vw,26px)}
-.philo .motto{font-family:var(--serif); font-size:clamp(24px,2.2vw,30px); line-height:1.2; margin:0 0 4px}
-.philo .motto-en{font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 16px}
-.philo p{font-size:15.5px; color:var(--ink-2); max-width:62ch}
+.philo .motto{font-family:var(--serif); font-size:var(--fs-h3); line-height:1.3; margin:0 0 12px}
+.philo p{font-size:var(--fs-base); color:var(--ink); max-width:62ch}
 
 /* year + text lists (service, honors, news, industry) */
 .cols{display:grid; grid-template-columns:1fr; gap:clamp(28px,3vw,48px)}
 @media(min-width:900px){ .cols{grid-template-columns:1fr 1fr} }
+/* Service & Honors: both columns share row tracks so each line sits at the same height.
+   Rows per column = eyebrow + list items + memberships line. Update the spans if items are added. */
+@supports (grid-template-rows: subgrid){
+  @media(min-width:900px){
+    .cols--rows{row-gap:0}
+    .cols--rows > div{display:grid; grid-template-rows:subgrid; grid-row:span 8}
+    .cols--rows .list{grid-row:span 6; grid-template-rows:subgrid}
+  }
+}
 .list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:max-content 1fr; column-gap:18px}
 .list li{display:contents}
-.list li > *{padding:11px 0; border-top:1px solid var(--line); font-size:15px; line-height:1.5}
+.list li > *{padding:11px 0; border-top:1px solid var(--line); font-size:var(--fs-base); line-height:1.5}
 .list li:first-child > *{border-top:0; padding-top:2px}
-.list .yr{padding-top:13px; white-space:nowrap}
+.list .yr{padding-top:13px; white-space:nowrap; font-size:var(--fs-sm)}
 .list li:first-child .yr{padding-top:4px}
-.list .note{display:block; color:var(--muted); font-size:14px; margin-top:2px}
-.clients{list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:4px 18px; font-size:13.5px; color:var(--ink-2)}
+.list .note{display:block; color:var(--muted); font-size:var(--fs-sm); margin-top:2px}
+.clients{list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:4px 18px; font-size:var(--fs-sm); color:var(--muted)}
 .clients li{display:block}
 .clients .tick{margin-left:6px}
-.list .clients li > .tick{padding:1px 6px; border:1px solid var(--line); font-size:11px; line-height:1.4}
-.tick{font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:1px 6px; margin-left:8px; white-space:nowrap; vertical-align:1px}
+.list .clients li > .tick{padding:0 6px; border:1px solid var(--line); font-size:13px; line-height:1.4}
+.tick{font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:1px 6px; margin-left:8px; white-space:nowrap; vertical-align:1px}
 .news-img{margin-top:10px; width:100%; max-width:170px; border-radius:8px; border:1px solid var(--line)}
-.aff{font-size:14.5px; color:var(--ink-2); margin:22px 0 0}
+.aff{font-size:var(--fs-sm); color:var(--muted); margin:22px 0 0}
 .aff b{font-weight:600; color:var(--ink)}
 
 /* footer */
 .foot{
   margin:0 var(--pad); padding:clamp(32px,3.6vw,48px) 0 40px; border-top:1px solid var(--rule);
-  display:grid; grid-template-columns:1fr; gap:24px; font-size:14.5px; color:var(--ink-2);
+  display:grid; grid-template-columns:1fr; gap:24px; font-size:var(--fs-sm); color:var(--muted);
 }
-@media(min-width:780px){ .foot{grid-template-columns:1.4fr 1fr 1fr} }
-.foot h3{font-size:13px; font-weight:700; letter-spacing:.02em; margin:0 0 8px; color:var(--ink)}
+@media(min-width:780px){ .foot{grid-template-columns:2fr 1fr} }
+.foot h3{font-size:var(--fs-sm); font-weight:700; letter-spacing:.02em; margin:0 0 8px; color:var(--ink)}
 .foot ul{list-style:none; margin:0; padding:0; display:grid; gap:4px}
-.foot .small{font-size:12.5px; color:var(--muted); font-family:var(--mono)}
+.foot .small{font-size:var(--fs-sm); color:var(--muted)}
 
 /* ---------- Chinese identity layer ---------- */
 [lang="zh-Hant"]{font-family:var(--zh-text)}
@@ -312,12 +312,12 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
 .shell, .nav{position:relative; z-index:1}
 .nav{position:sticky; z-index:20}
 
-.brand .zh{font-family:var(--zh); font-size:17px; color:var(--hi); letter-spacing:.06em}
-.navlinks a .zh{font-family:var(--zh); font-size:13px; letter-spacing:.04em; color:var(--hi); margin-right:6px; text-transform:none; opacity:.9}
+.brand .zh{font-family:var(--zh); font-size:var(--fs-base); color:var(--hi); letter-spacing:.06em}
+.navlinks a .zh{font-family:var(--zh); font-size:var(--fs-sm); letter-spacing:.04em; color:var(--hi); margin-right:6px}
 
 /* seal (印章) on the portrait */
 .edu{margin-top:26px; padding-top:20px; border-top:1px solid var(--line); max-width:68ch}
-.edu .list li > *{padding:8px 0; font-size:15px}
+.edu .list li > *{padding:8px 0; font-size:var(--fs-base)}
 .edu .list li:first-child > *{padding-top:2px}
 .edu .list .yr{padding-top:10px}
 .edu .list li:first-child .yr{padding-top:4px}
@@ -332,14 +332,14 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
 .seal span{display:block}
 .seal--sm{position:static; width:40px; height:40px; font-size:13px; padding:5px; transform:rotate(-3deg); flex:none}
 
-.cn-line{font-family:var(--zh-text); font-size:15.5px; color:var(--ink-2); margin:-14px 0 22px; letter-spacing:.02em}
-.cn-line .name{font-family:var(--zh); font-size:24px; color:var(--hi); letter-spacing:.14em; margin-right:12px; vertical-align:-2px}
-.cn-line .dir{display:block; font-size:14px; color:var(--muted); margin-top:2px}
+.cn-line{font-family:var(--zh-text); font-size:var(--fs-sm); color:var(--muted); margin:6px 0 22px; letter-spacing:.02em}
+.cn-line .name{font-family:var(--zh); font-size:var(--fs-h3); color:var(--hi); letter-spacing:.14em; margin-right:12px; vertical-align:-2px}
+.cn-line .dir{display:block; font-size:var(--fs-sm); color:var(--muted); margin-top:2px}
 
 /* bilingual section heads with Chinese ordinals */
 .sec-head h2 .num{font-family:var(--zh); font-weight:400; color:var(--hi); font-size:.72em; margin-right:14px; vertical-align:3px}
 .sec-head h2 .zh{font-family:var(--zh); font-weight:400; color:var(--muted); font-size:.68em; letter-spacing:.16em; margin-left:12px; vertical-align:2px}
-.eyebrow .zh, .sub .zh{font-family:var(--zh-text); letter-spacing:.12em; text-transform:none; margin-left:8px; color:var(--hi); opacity:.85; font-weight:400}
+.eyebrow .zh, .sub .zh{font-family:var(--zh-text); font-size:var(--fs-sm); letter-spacing:.12em; margin-left:10px; color:var(--hi); font-weight:400}
 .foot h3 .zh{font-family:var(--zh); font-weight:400; color:var(--hi); margin-left:8px; letter-spacing:.08em}
 .philo .motto{font-family:var(--zh-text); font-weight:600; letter-spacing:.14em}
 .foot-seal{display:flex; align-items:center; gap:12px; margin-bottom:10px}
@@ -376,7 +376,6 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
       <img class="hero-photo" src="images/Zhang_Anqi_Headshot.jpg" alt="Anqi Zhang" fetchpriority="high" />
       <ul class="hero-links">
         <li><a href="mailto:azhang13@gsu.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4 7.3V17h16V7.3l-8 4.9ZM5.2 7 12 11.1 18.8 7H5.2Z"/></svg>azhang13@gsu.edu</a></li>
-        <li><a href="Anqi_Zhang_CV_26_12_19.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm7 1.5V9h5.5L13 3.5ZM8 13h8v1.6H8V13Zm0 3.5h8v1.6H8v-1.6Z"/></svg>Curriculum Vitae</a></li>
         <li><a href="https://orcid.org/0000-0002-2415-6160" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20ZM8.3 9.4H6.9v7.9h1.4V9.4Zm4.6 0h-3v7.9h3c2.4 0 3.8-1.6 3.8-3.95S15.3 9.4 12.9 9.4Zm0 1.3c1.5 0 2.4 1 2.4 2.65S14.4 16 12.9 16h-1.6v-5.3h1.6ZM7.6 6.6a.85.85 0 1 0 0 1.7.85.85 0 0 0 0-1.7Z"/></svg>ORCID</a></li>
         <li><a href="https://www.linkedin.com/in/connectanqizhang/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2.4 7.3V18h2.5v-7.7H6.4Zm1.25-3.8a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9ZM10.6 10.3V18h2.5v-3.8c0-1 .2-2 1.45-2s1.25 1.15 1.25 2.05V18h2.5v-4.25c0-2.1-.45-3.65-2.9-3.65-1.15 0-1.95.65-2.25 1.25h-.05v-1.05h-2.5Z"/></svg>LinkedIn</a></li>
         <li><a href="https://github.com/anqizhang1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></li>
@@ -387,10 +386,9 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
       <p class="jm"><span class="dot" aria-hidden="true"></span>On the 2026 to 2027 academic job market</p>
       <h1 class="hello">Hi, I&rsquo;m Anqi Zhang.</h1>
       <p class="cn-line" lang="zh-Hant"><span class="name">張安旗</span>佐治亞州立大學 J. Mack Robinson 商學院 · 博士候選人<span class="dir">研究方向：消費者隱私；人機協作</span></p>
-      <p class="role"><b>PhD Candidate, Computer Information Systems</b> &middot; J. Mack Robinson College of Business, Georgia State University</p>
       <div class="intro prose">
         <p>I am a PhD candidate in Information Systems at the J. Mack Robinson College of Business, Georgia State University. My current work investigates how the deployment of service robots alters customers' psychological state and behavior, with particular attention to spatial privacy, data privacy, and the boundaries that govern professional intimacy.</p>
-        <p>My dissertation, <em>Beyond Efficiency: Customers&rsquo; Psychological Responses to Service Robots in Hospitality Encounters</em>, is co-chaired by <a href="https://xinyufu.org/">Dr. Xinyu Fu</a> and <a href="https://lmaruping.com/">Dr. Likoebe M. Maruping</a>. Methodologically, I am drawn to mixed designs of behavioral experiments, applied microeconometrics, and computational methods.</p>
+        <p>My dissertation, <em>Beyond Efficiency: Customers&rsquo; Psychological Responses to Service Robots in Hospitality Encounters</em>, is co-chaired by <a href="https://xinyufu.org/">Dr. Xinyu Fu</a> and <a href="https://lmaruping.com/">Dr. Likoebe M. Maruping</a>.</p>
       </div>
       <div class="edu">
         <p class="eyebrow">Education<span class="zh" lang="zh-Hant">教育背景</span></p>
@@ -428,13 +426,11 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
   <section id="research" class="sec">
     <div class="sec-head">
       <h2><span class="num" lang="zh-Hant">壹</span>Research<span class="zh" lang="zh-Hant">研究</span></h2>
-      <span class="aside">Field experiments, online experiments, and instrument development on customer-robot interactions.</span>
     </div>
 
     <h3 class="sub" id="jmp">Job market paper<span class="zh" lang="zh-Hant">求職論文</span></h3>
     <article class="feature">
       <div class="feature-main">
-        <div class="chips"><span class="chip chip--hi">Job market paper</span><span class="chip">Major revision</span><span class="chip chip--line">CIST 2026</span></div>
         <h3>The Privacy Asymmetry of Service Robots: Spatial and Data Privacy Concerns in Boundary-Spanning Service Encounters</h3>
         <p class="p-authors"><span class="me">Zhang A.</span>, Fu X., Maruping L. M., &amp; Liu S.</p>
         <p class="p-status"><em>Under major revision.</em> Presented at the Conference on Information Systems and Technology (CIST) 2026 and the 5th Georgia State University Graduate Conference 2026. Accepted at the 2nd Workshop on Responsible Tech (WORTH) 2027.</p>
@@ -453,7 +449,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
     <h3 class="sub">Working papers and work in progress<span class="zh" lang="zh-Hant">工作論文</span></h3>
     <ul class="plist">
       <li class="paper">
-        <div class="p-side"><span class="yr">2026</span><span class="chip">Working paper</span></div>
+        <div class="p-side"><span class="yr">2026</span></div>
         <div>
           <p class="p-title">When Robots Serve, Customers Divulge: Service Robot and Information Disclosure in Online Reviews</p>
           <p class="p-authors"><span class="me">Zhang A.</span>, Fu X., &amp; Maruping L. M.</p>
@@ -461,7 +457,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
         </div>
       </li>
       <li class="paper">
-        <div class="p-side"><span class="yr">2026</span><span class="chip chip--line">In progress</span></div>
+        <div class="p-side"><span class="yr">2026</span></div>
         <div>
           <p class="p-title">Working With AI or Working for AI? Quiet Quitting as Resource Conservation in AI-Enabled Workplaces</p>
           <p class="p-authors"><span class="me">Zhang A.</span></p>
@@ -469,7 +465,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
         </div>
       </li>
       <li class="paper">
-        <div class="p-side"><span class="yr">2026</span><span class="chip chip--line">In progress</span></div>
+        <div class="p-side"><span class="yr">2026</span></div>
         <div>
           <p class="p-title">Socio-Technical Fairness: Disentangling Demographic Bias in High-Stakes Healthcare Analytics</p>
           <p class="p-authors"><span class="me">Zhang A.</span></p>
@@ -477,7 +473,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
         </div>
       </li>
       <li class="paper">
-        <div class="p-side"><span class="yr">2026</span><span class="chip chip--line">In progress</span></div>
+        <div class="p-side"><span class="yr">2026</span></div>
         <div>
           <p class="p-title">A Causal Inference of Tele-Behavioral Health and Hospital Utilization</p>
           <p class="p-authors"><span class="me">Zhang A.</span></p>
@@ -489,31 +485,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
     <h3 class="sub">Selected conference presentations<span class="zh" lang="zh-Hant">會議報告</span></h3>
     <ul class="plist">
       <li class="paper">
-        <div class="p-side"><span class="yr">2027</span><span class="chip chip--line">WORTH</span></div>
-        <div>
-          <p class="p-title">The Privacy Asymmetry of Service Robots: Spatial and Data Privacy Concerns in Boundary-Spanning Service Encounters</p>
-          <p class="p-authors"><span class="me">Zhang A.</span>, Fu X., Maruping L. M., &amp; Liu S.</p>
-          <p class="p-status">2nd Workshop on Responsible Tech (WORTH), 2027. Accepted.</p>
-        </div>
-      </li>
-      <li class="paper">
-        <div class="p-side"><span class="yr">2026</span><span class="chip chip--line">CIST</span></div>
-        <div>
-          <p class="p-title">The Privacy Asymmetry of Service Robots: Spatial and Data Privacy Concerns in Boundary-Spanning Service Encounters</p>
-          <p class="p-authors"><span class="me">Zhang A.</span>, Fu X., Maruping L. M., &amp; Liu S.</p>
-          <p class="p-status">Conference on Information Systems and Technology (CIST), 2026.</p>
-        </div>
-      </li>
-      <li class="paper">
-        <div class="p-side"><span class="yr">2026</span><span class="chip chip--line">GSU</span></div>
-        <div>
-          <p class="p-title">The Privacy Asymmetry of Service Robots: Spatial and Data Privacy Concerns in Boundary-Spanning Service Encounters</p>
-          <p class="p-authors"><span class="me">Zhang A.</span>, Fu X., Maruping L. M., &amp; Liu S.</p>
-          <p class="p-status">Georgia State University 5th Annual Graduate Conference for Research, Scholarship, and Creative Activity, 2026.</p>
-        </div>
-      </li>
-      <li class="paper">
-        <div class="p-side"><span class="yr">2025</span><span class="chip chip--line">POMS</span></div>
+        <div class="p-side"><span class="yr">2025</span></div>
         <div>
           <p class="p-title">Service Robot, Automated Interaction, and Customers' Responses</p>
           <p class="p-authors"><span class="me">Zhang A.</span>, &amp; Fu X.</p>
@@ -521,7 +493,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
         </div>
       </li>
       <li class="paper">
-        <div class="p-side"><span class="yr">2025</span><span class="chip chip--line">GSU</span></div>
+        <div class="p-side"><span class="yr">2025</span></div>
         <div>
           <p class="p-title">Automated Service Encounter: How Robotic Agents Impact Customer Online Reviews</p>
           <p class="p-authors"><span class="me">Zhang A.</span>, &amp; Fu X.</p>
@@ -529,7 +501,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
         </div>
       </li>
       <li class="paper">
-        <div class="p-side"><span class="yr">2024</span><span class="chip chip--line">WITS</span></div>
+        <div class="p-side"><span class="yr">2024</span></div>
         <div>
           <p class="p-title">Algorithmic Fairness in Predicting Hospital Readmissions Among Diabetic Patients</p>
           <p class="p-authors"><span class="me">Zhang A.</span></p>
@@ -537,7 +509,7 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
         </div>
       </li>
       <li class="paper">
-        <div class="p-side"><span class="yr">2022</span><span class="chip chip--line">AOM</span></div>
+        <div class="p-side"><span class="yr">2022</span></div>
         <div>
           <p class="p-title">The Effect of Telehealth for Psychiatric and Substance Use on U.S. Hospital Utilization</p>
           <p class="p-authors"><span class="me">Zhang A.</span>, Baird A., Buckman J. R., &amp; Xia Y.</p>
@@ -563,7 +535,6 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
       </article>
       <div class="philo">
         <p class="motto" lang="zh-Hant">傳道 &middot; 授業 &middot; 解惑</p>
-        <p class="motto-en">Transmit the Way &middot; Impart expertise &middot; Resolve doubts</p>
         <p>My teaching draws on the three tenets articulated by Han Yu (768 to 824 CE) in his essay "Discourse on Teachers": to transmit the Way, to impart expertise, and to resolve doubts. I treat each tenet as a distinct posture toward the student. The first asks me to expose students to wider habits of attention, especially the discipline of asking what would have to be observed for an estimate to be "wrong". The second asks me to serve as ferryman, accompanying students from familiar shores to those just beyond their reach, and at times only pointing across rather than carrying them over. The third asks me to refuse presupposition, to meet each question at the place curiosity actually begins.</p>
         <p>My inspiration as a teacher comes from my mother, who worked as a high school teacher for over 30 years and served as a role model for me.</p>
       </div>
@@ -573,10 +544,11 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
   <!-- ============ SERVICE & HONORS ============ -->
   <section id="service" class="sec">
     <div class="sec-head"><h2><span class="num" lang="zh-Hant">參</span>Service &amp; Honors<span class="zh" lang="zh-Hant">服務與榮譽</span></h2></div>
-    <div class="cols">
+    <div class="cols cols--rows">
       <div>
         <p class="eyebrow">Ad hoc reviewer<span class="zh" lang="zh-Hant">審稿</span></p>
         <ul class="list" role="list">
+          <li><span class="yr">2027</span><span>2nd Workshop on Responsible Tech (WORTH)</span></li>
           <li><span class="yr">2026</span><span>Workshop on Information Technologies and Systems (WITS)</span></li>
           <li><span class="yr">2026</span><span>Pacific Asia Conference on Information Systems (PACIS)</span></li>
           <li><span class="yr">2026</span><span>European Conference on Information Systems (ECIS)</span></li>
@@ -604,12 +576,9 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
     <div class="sec-head"><h2><span class="num" lang="zh-Hant">肆</span>News<span class="zh" lang="zh-Hant">動態</span></h2></div>
     <ul class="list" role="list">
       <li><span class="yr">Dec 2026</span><span>Job market paper, <em>The Privacy Asymmetry of Service Robots</em>, received a major revision decision.</span></li>
-      <li><span class="yr">Sep 2026</span><span>Job market paper, <em>The Privacy Asymmetry of Service Robots</em>, accepted at the Conference on Information Systems and Technology (CIST) 2026.</span></li>
-      <li><span class="yr">Sep 2026</span><span>Served as a peer reviewer for the Workshop on Information Technologies and Systems (WITS) 2026.</span></li>
       <li><span class="yr">Aug 2026</span><span>Volunteered at AMCIS 2026 (Americas' Conference on Information Systems).
         <img class="news-img" src="images/AMCIS_2026.jpg" alt="Volunteering at AMCIS 2026" loading="lazy" /></span></li>
       <li><span class="yr">Mar 2026</span><span>Online experiment data for Essay 1 of the dissertation collected.</span></li>
-      <li><span class="yr">Dec 2024</span><span>Presented at WITS Bangkok.</span></li>
     </ul>
   </section>
 
@@ -636,16 +605,6 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--accent); outline-o
       <p>Department of Computer Information Systems<br>
       J. Mack Robinson College of Business, Georgia State University<br>
       Suite 1704, 55 Park Place NE, Atlanta, GA</p>
-      <p><a href="mailto:azhang13@gsu.edu">azhang13@gsu.edu</a></p>
-    </div>
-    <div>
-      <h3>Elsewhere<span class="zh" lang="zh-Hant">連結</span></h3>
-      <ul>
-        <li><a href="Anqi_Zhang_CV_26_12_19.pdf" target="_blank" rel="noopener noreferrer">Curriculum Vitae (PDF)</a></li>
-        <li><a href="https://orcid.org/0000-0002-2415-6160" target="_blank" rel="noopener noreferrer">ORCID</a></li>
-        <li><a href="https://www.linkedin.com/in/connectanqizhang/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://github.com/anqizhang1" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-      </ul>
     </div>
     <div>
       <h3>Colophon<span class="zh" lang="zh-Hant">頁記</span></h3>
